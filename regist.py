@@ -12,13 +12,15 @@ time.sleep(0.6)
 
 # FIX 1: Move the list outside the loop so it does not clear every time 
 db = []
-orgpass = "532383"
+orgpass = "1234"
 attempts = 0
 Mship = input("Enter Membership ID: ")
 while True: 
   
   inp = input("Input: ")
-  if inp.lower() != "showdb" and inp.lower() != "c": 
+  if not inp.lower(): 
+    print("Empty database can't be saved")
+  elif inp.lower() != "showdb" and inp.lower() != "c": 
     db.append(inp)
     attempts += 1
     print(f"{inp} is registered Temporarily")
@@ -27,11 +29,15 @@ while True:
     while True: 
       passw = input("Password(to access database): ")
       print("E to exit database showDB")
-      if passw == orgpass:
+      if not db: 
+        print("Database is Empty! Nothind to show SO :) ")
+        break
+      elif passw == orgpass:
         print("Loading...")
         time.sleep(3.5) 
         print(f"{db} \n are your registered Datas")
         break
+      
       elif passw.lower() == "e": 
         print("Cancelling Password...")
         time.sleep(3.5) 
@@ -61,7 +67,7 @@ while True:
     time.sleep(10)
     break
 
-  if attempts >= 7 and Mship != "9207997770": 
+  if attempts >= 7 and Mship != "1234": 
     print("Storage Over, Membership required for higher attempts...")
     break
 
